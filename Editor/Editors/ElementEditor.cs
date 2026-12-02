@@ -1044,7 +1044,14 @@ namespace MoonlitSystem.Editors
     public class ReferenceEditor : Editor
     {
         private bool isIDOptionsExpanded = false;
-        public override void OnInspectorGUI() => Builder.HandleUserChoice(targets, GetType(), RenderUserSelections(targets, ref isIDOptionsExpanded));
+        public override void OnInspectorGUI()
+        {
+            serializedObject.Update();
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("useRootMappingIfPresent"));
+            serializedObject.ApplyModifiedProperties();
+
+            Builder.HandleUserChoice(targets, GetType(), RenderUserSelections(targets, ref isIDOptionsExpanded));
+        }
     }
 
     public enum RootMappingChoice { UseRandomForID = 1, UseGameObjectNameForID, UseSiblingIndexForID }

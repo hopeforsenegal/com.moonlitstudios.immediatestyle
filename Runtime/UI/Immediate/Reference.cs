@@ -6,6 +6,7 @@ namespace MoonlitSystem.UI.Immediate
     [DisallowMultipleComponent]
     public class Reference : BaseEditorData
     {
+        public bool useRootMappingIfPresent = true;
         protected void Reset()
         {
             ElementData.SetupElementData(ElementData, transform);
@@ -16,7 +17,7 @@ namespace MoonlitSystem.UI.Immediate
             var reference = references.FirstOrDefault(predicate: prospect =>
             {
                 var rootMapping = prospect.GetComponentInParent<RootMapping>();
-                if (rootMapping != null) return (rootMapping.ID + prospect.ElementData.ID) == id;
+                if (rootMapping != null && prospect.useRootMappingIfPresent) return (rootMapping.ID + prospect.ElementData.ID) == id;
                 else return prospect.ElementData.ID == id;
             });
             Debug.Assert(reference != null, $"Unable to find a reference to '{id}'. Does the caller need a root id?", context);
