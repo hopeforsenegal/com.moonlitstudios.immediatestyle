@@ -13,7 +13,7 @@ namespace MoonlitSystem.UI.Immediate
         public static ButtonData Button(string id)
         {
             var hasElement = Instance.m_InteractButtons.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 // Buttons may or may not have an image. And the image might be a sibling or it might be a child.
@@ -40,7 +40,7 @@ namespace MoonlitSystem.UI.Immediate
         public static ButtonData Button(string id, out Button button)
         {
             var hasElement = Instance.m_InteractButtons.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             button = null;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -69,7 +69,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void FocusButton(string id)
         {
             var hasElement = Instance.m_InteractButtons.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.Button.Select();
             }
@@ -78,7 +78,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void CanvasGroup(string id)
         {
             var hasElement = Instance.m_InteractCanvasGroups.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 if (Instance.m_HasSetScale) element.transform.localScale = Instance.m_Scale;
@@ -87,7 +87,7 @@ namespace MoonlitSystem.UI.Immediate
             }
         }
 
-        // Because our implimentation updates several fields in LateUpdate
+        // Because our implementation updates several fields in LateUpdate
         // we need to give you a way to overwrite that default behaviour easily if you want
         //
         // To be clear we need this if you want to diverge behavior
@@ -100,7 +100,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void CanvasGroup(string id, UpdateCanvasGroupVisibilityFields updateCanvasGroupInLateUpdate)
         {
             var hasElement = Instance.m_InteractCanvasGroups.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 element.ElementData.UpdateCanvasGroupInLateUpdate = updateCanvasGroupInLateUpdate;
@@ -114,7 +114,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void Image(string id)
         {
             var hasElement = Instance.m_InteractImages.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 if (element.Image) {
@@ -130,7 +130,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void Image(string id, Sprite sprite)
         {
             var hasElement = Instance.m_InteractImages.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             Debug.Assert(sprite, "sprite was null. Did you mean to use the overloaded method Image(id) vs Image(id,sprite)?");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -148,7 +148,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void Image(string id, out Image image)
         {
             var hasElement = Instance.m_InteractImages.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             image = null;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -164,7 +164,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void Text(string id)
         {
             var hasElement = Instance.m_InteractTexts.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 if (Instance.m_HasSetColor) {
@@ -217,7 +217,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void Text(string id, string text)
         {
             var hasElement = Instance.m_InteractTexts.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
 #if TMP_PRESENT
@@ -271,7 +271,7 @@ namespace MoonlitSystem.UI.Immediate
         public static ToggleData Toggle(string id, bool isOn)
         {
             var hasElement = Instance.m_InteractToggles.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             var isClicked = false;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -287,7 +287,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void FocusToggle(string id)
         {
             var hasElement = Instance.m_InteractToggles.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.UIBehaviour.Select();
             }
@@ -302,7 +302,7 @@ namespace MoonlitSystem.UI.Immediate
         public static DragDropData DragDrop(string id, out DragDrop dragDrop)
         {
             var hasElement = Instance.m_InteractDragDrops.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             dragDrop = null;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -334,7 +334,7 @@ namespace MoonlitSystem.UI.Immediate
         public static InputFieldData InputField(string id, IEnumerable<KeyCode> keyCodes, ref string text)
         {
             var hasElement = Instance.m_InteractInputFields.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             var hasSubmitted = false;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -389,7 +389,7 @@ namespace MoonlitSystem.UI.Immediate
         public static void FocusInputField(string id)
         {
             var hasElement = Instance.m_InteractInputFields.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.UIBehaviour.Select();
             }
@@ -398,7 +398,7 @@ namespace MoonlitSystem.UI.Immediate
         public static SliderData Slider(string id)
         {
             var hasElement = Instance.m_InteractSliders.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 return new SliderData
@@ -412,7 +412,7 @@ namespace MoonlitSystem.UI.Immediate
         public static SliderData Slider(string id, out Slider slider)
         {
             var hasElement = Instance.m_InteractSliders.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             slider = null;
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
@@ -428,7 +428,7 @@ namespace MoonlitSystem.UI.Immediate
         public static DropdownData Dropdown(string id, IEnumerable<Dropdown.OptionData> options)
         {
             var hasElement = Instance.m_InteractDropdowns.TryGetValue(id, out var element);
-            Debug.Assert(hasElement, !hasElement ? $"{id} is not mapped. Did start get called? Does the caller need a root id?" : "");
+            Debug.Assert(hasElement, !hasElement ? $"'{id}' is not mapped. Did start get called? Does the caller need a root id?" : "");
             if (hasElement) {
                 element.ElementData.MarkedForDisplay = true;
                 // We could speed this up a lot.. I can imagine cases of drop downs with intensive options
@@ -760,55 +760,55 @@ namespace MoonlitSystem.UI.Immediate
             switch (element) {
                 case ElementCanvasGroup cg: {
                         var id = prefix + cg.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractCanvasGroups.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractCanvasGroups.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{cg.ElementData.ID}'");
                         Instance.m_InteractCanvasGroups[id] = cg;
                     }
                     break;
                 case ElementText t: {
                         var id = prefix + t.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractTexts.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractTexts.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{t.ElementData.ID}'");
                         Instance.m_InteractTexts[id] = t;
                     }
                     break;
                 case ElementImage i: {
                         var id = prefix + i.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractImages.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractImages.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{i.ElementData.ID}'", element);
                         Instance.m_InteractImages[id] = i;
                     }
                     break;
                 case ElementToggle tg: {
                         var id = prefix + tg.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractToggles.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractToggles.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{tg.ElementData.ID}'");
                         Instance.m_InteractToggles[id] = tg;
                     }
                     break;
                 case ElementDragDrop dd: {
                         var id = prefix + dd.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractDragDrops.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractDragDrops.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{dd.ElementData.ID}'");
                         Instance.m_InteractDragDrops[id] = dd;
                     }
                     break;
                 case ElementButton b: {
                         var id = prefix + b.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractButtons.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractButtons.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{b.ElementData.ID}'");
                         Instance.m_InteractButtons[id] = b;
                     }
                     break;
                 case ElementInputField @if: {
                         var id = prefix + @if.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractInputFields.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractInputFields.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{@if.ElementData.ID}'");
                         Instance.m_InteractInputFields[id] = @if;
                     }
                     break;
                 case ElementSlider s: {
                         var id = prefix + s.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractSliders.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractSliders.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{s.ElementData.ID}'");
                         Instance.m_InteractSliders[id] = s;
                     }
                     break;
                 case ElementDropdown d: {
                         var id = prefix + d.ElementData.ID;
-                        Debug.Assert(!Instance.m_InteractDropdowns.ContainsKey(id), $"Duplicate entry found for id '{id}'");
+                        Debug.Assert(!Instance.m_InteractDropdowns.ContainsKey(id), $"Duplicate entry found for prefix:'{prefix}' + ElementData.ID:'{d.ElementData.ID}'");
                         Instance.m_InteractDropdowns[id] = d;
                     }
                     break;
